@@ -1,0 +1,4 @@
+K=512
+used=164
+dead=348
+entropy_bits=7.2713

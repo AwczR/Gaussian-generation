@@ -1,0 +1,44 @@
+# ========= 数据 & 渲染 =========
+metadata_csv: /openbayes/home/metadata.csv
+image_size: 64
+max_gaussians: 250
+alpha_val: 0.5
+threshold: 0.0039
+
+# ========= 随机 latent =========
+latent_dim: 16
+
+# ========= 训练 =========
+batch_size: 32
+num_workers: 12
+epochs: 100
+device: cuda
+seed: 42
+
+# ========= 模型 =========
+cnn: simple_cnn      # <-- 修改这里，激活新的轻量级CNN
+fc_dim: 256          # <-- 建议减小
+heads: 4
+dropout_p: 0.4      # <-- 新增这里，激活Dropout正则化
+
+# ========= 优化器 =========
+lr: 0.0001           # 学习率可以根据新模型调整，1e-4或5e-5都是不错的起点
+betas: [0.9, 0.999]
+weight_decay: 0.01
+
+# ========= 学习率调度 =========
+scheduler:
+  warmup_steps: 72
+  total_steps: 3600 # 这个值最好与 (len(train_loader) * epochs) 匹配
+
+# ========= 输出主目录 =========
+outputs_root: ./outputs
+
+# ========= 权重保存频率 =========
+save_ckpt_every: 20
+
+# ========= 可视化 / 日志 =========
+viz_eval_every: 2
+viz_seeds: [42, 123, 2024, 314]
+viz_steps: 32
+viz_n: 4

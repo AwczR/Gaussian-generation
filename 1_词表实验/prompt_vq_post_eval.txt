@@ -1,0 +1,6 @@
+#用于对比直接聚类和vq训练的结果优劣
+python vq_post_eval.py \
+  --out_dir ./vq_k512_d64 \
+  --metadata_csv /openbayes/home/gaussian_metadata.csv \
+  --stats_path /openbayes/home/gaussian_stats.pt \
+  --render_eval --sample_files 64

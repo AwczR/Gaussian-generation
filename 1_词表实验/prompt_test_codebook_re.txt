@@ -1,0 +1,8 @@
+python test_codebook_reconstruction.py \
+  --metadata_csv /openbayes/home/gaussian_metadata.csv \
+  --labels_npy   /openbayes/home/词表实验/kmeans_baseline/k512_labels.npy \
+  --centers_npy  /openbayes/home/词表实验/kmeans_baseline/k512_centers.npy \
+  --K 512 \
+  --num_samples 12 \
+  --out_dir ./codebook_test \
+  --image_size 64 --alpha_val 0.5 --threshold 0.0039

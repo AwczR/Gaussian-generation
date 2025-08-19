@@ -1,0 +1,40 @@
+# config.transformer.yaml
+
+# ========= 数据 & 渲染 =========
+metadata_csv: /openbayes/home/metadata.csv
+stats_path: /openbayes/home/gaussian_stats.pt # 确保这个文件存在
+image_size: 64 # 仅用于可视化
+max_gaussians: 250
+alpha_val: 0.5
+threshold: 0.0039
+use_normalization: True # 强烈建议开启
+
+# ========= 随机 latent =========
+latent_dim: 16 # 从一个较小的值开始
+
+# ========= 训练 =========
+batch_size: 32 # 如果内存不足可以减小
+num_workers: 8
+epochs: 200 # Transformer需要更长的训练
+device: cuda
+seed: 42
+
+# ========= 模型 (Transformer配置) =========
+model:
+  model_dim: 256  # 嵌入维度
+  n_head: 8       # 注意力头数
+  n_layers: 6     # Transformer层数
+  dropout_p: 0.1  # Dropout概率
+
+# ========= 优化器 =========
+lr: 0.0003 # 3e-4 是一个很好的起点
+weight_decay: 0.01
+
+# ========= 学习率调度 =========
+scheduler:
+  warmup_steps: 500  # 预热步数
+  total_steps: 7200 # (1170/32)*200 = 36*200 = 7200
+
+# ========= 可视化 / 日志 =========
+viz_eval_every: 10
+viz_seeds: [42, 123, 2024]

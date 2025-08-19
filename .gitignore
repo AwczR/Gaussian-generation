@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+myenv/
+.pylibs/
+
+# Model weights and binary data
+*/checkpoints/
+*.pt
+*.npy
+*.npz
+
+# Training runs (keep viz and csv)
+*/outputs/*/checkpoints/
+*/runs/*/checkpoints/
+
+# Jupyter/IPython
+.ipynb_checkpoints/
+
+# Temporary/backup files
+*.tmp
+*.bak
+*.swp
+
+# OS-specific
+.DS_Store
+Thumbs.db

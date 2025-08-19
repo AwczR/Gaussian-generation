@@ -1,0 +1,5 @@
+python build_token_sequences.py \
+  --metadata_csv /openbayes/home/gaussian_metadata.csv \
+  --labels_npy   /openbayes/home/词表实验/kmeans_baseline/k512_labels.npy \
+  --K 512 \
+  --out_npz tokens_k512.npz

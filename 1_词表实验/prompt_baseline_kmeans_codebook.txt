@@ -1,0 +1,7 @@
+python baseline_kmeans_codebook.py \
+  --metadata_csv /openbayes/home/gaussian_metadata.csv \
+  --stats_path   /openbayes/home/gaussian_stats.pt \
+  --output_dir   ./kmeans_baseline \
+  --Ks 128,256,512,1024 \
+  --render_eval \
+  --alpha_val 0.5 --threshold 0.0039 --image_size 64

@@ -1,0 +1,5 @@
+python vq_train_eval.py \
+  --metadata_csv /openbayes/home/gaussian_metadata.csv \
+  --stats_path   /openbayes/home/gaussian_stats.pt \
+  --out_dir      ./vq_k512_d64 \
+  --K 512 --d 64 --epochs 30 --batch_size 256 --lr 2e-4

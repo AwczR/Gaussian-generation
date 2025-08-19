@@ -1,0 +1,21 @@
+# 优先从 PyTorch 官方 cu124 源取 GPU 轮子
+--index-url https://download.pytorch.org/whl/cu124
+--extra-index-url https://repo.huaweicloud.com/repository/pypi/simple
+
+# ===== Deep Learning (CUDA 12.4) =====
+torch==2.4.1+cu124
+torchvision==0.19.1+cu124
+torchaudio==2.4.1+cu124
+
+# ===== Core (精简) =====
+numpy>=1.27
+scipy>=1.13
+numba>=0.61
+pandas>=2.2
+scikit-learn>=1.4
+opencv-python>=4.10
+Pillow>=10.2
+tqdm>=4.67
+einops>=0.8
+
+mamba-ssm causal-conv1d

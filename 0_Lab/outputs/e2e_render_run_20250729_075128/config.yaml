@@ -1,0 +1,40 @@
+# config.e2e_render.yaml
+
+# ========= 数据 & 渲染 =========
+metadata_csv: /openbayes/home/metadata.csv
+stats_path: /openbayes/home/gaussian_stats.pt
+image_size: 64
+max_gaussians: 250
+alpha_val: 0.5
+threshold: 0.0039
+
+# ========= 训练 =========
+batch_size: 16 # 从一个较小的值开始，防止OOM
+num_workers: 8
+epochs: 100
+device: cuda
+seed: 42
+
+# ========= 模型 (CNN预测器配置) =========
+model:
+  model_dim: 256
+  dropout_p: 0.2
+
+# ========= 优化器 =========
+lr: 0.0001
+weight_decay: 0.01
+
+# ========= 学习率调度 =========
+scheduler:
+  # 假设训练集1170样本, batch_size 16 -> 74 steps/epoch
+  warmup_steps: 370  # 约5个epoch
+  total_steps: 7400  # 74 * 100 epochs
+
+# ========= 可视化 / 日志 =========
+viz_eval_every: 1    # 每5个epoch可视化一次
+viz_steps: 32         # 每次生成32个高斯元
+viz_n: 4              # 生成4张图
+viz_seeds: [42, 123, 1024, 2048] # 用于可复现的种子
+
+# ========= 权重保存 =========
+save_ckpt_every: 10 # 每10个epoch保存一次快照

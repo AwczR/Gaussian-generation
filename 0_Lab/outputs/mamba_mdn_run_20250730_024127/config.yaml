@@ -1,0 +1,39 @@
+# config.mamba.final.yaml
+
+# ========= 数据 & 渲染 =========
+metadata_csv: /openbayes/home/metadata.csv
+stats_path: /openbayes/home/gaussian_stats.pt
+image_size: 64
+max_gaussians: 250
+alpha_val: 0.5
+threshold: 0.0039
+
+# ========= 训练 =========
+batch_size: 32
+num_workers: 8
+epochs: 100
+device: cuda
+seed: 42
+grad_clip_value: 1.0 # [新增] 梯度裁剪值，防止梯度爆炸
+
+# ========= 模型 (Mamba+MDN配置) =========
+model:
+  input_dim: 8
+  hidden_dim: 128
+  state_dim: 64
+  n_layers: 6
+  n_gaussians: 5
+
+# ========= 优化器 =========
+lr: 0.001
+weight_decay: 0.01
+
+# ========= 学习率调度 =========
+scheduler:
+  warmup_steps: 360
+  total_steps: 3600
+
+# ========= 可视化 / 日志 =========
+viz_eval_every: 10
+viz_n: 3
+viz_seeds: [42, 123, 2024]

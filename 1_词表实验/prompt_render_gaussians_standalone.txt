@@ -1,0 +1,4 @@
+python render_gaussians_standalone.py \
+  --npy_dir ./samples_k512 \
+  --out_dir ./samples_k512_png \
+  --image_size 64 --alpha_val 0.5 --threshold 0.0039

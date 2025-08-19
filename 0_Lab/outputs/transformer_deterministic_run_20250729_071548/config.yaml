@@ -1,0 +1,37 @@
+# config.deterministic.yaml
+
+# ========= 数据 & 渲染 =========
+metadata_csv: /openbayes/home/metadata.csv
+stats_path: /openbayes/home/gaussian_stats.pt
+image_size: 64
+max_gaussians: 250
+alpha_val: 0.5
+threshold: 0.0039
+use_normalization: True
+
+# ========= 训练 =========
+batch_size: 32
+num_workers: 8
+epochs: 100 # 可以先从100开始
+device: cuda
+seed: 42
+
+# ========= 模型 (Transformer配置，无latent) =========
+model:
+  model_dim: 256
+  n_head: 8
+  n_layers: 6
+  dropout_p: 0.1
+
+# ========= 优化器 =========
+lr: 0.0003
+weight_decay: 0.01
+
+# ========= 学习率调度 =========
+scheduler:
+  warmup_steps: 360 # 约10个epoch
+  total_steps: 3600 # 36 * 100 epochs
+
+# ========= 可视化 / 日志 =========
+viz_eval_every: 5  # 每5个epoch进行一次深入的可视化调试
+viz_n: 4           # 可视化样本的数量

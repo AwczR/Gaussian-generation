@@ -1,0 +1,44 @@
+seed: 0
+
+data:
+  # 必填：你的 generate_gaussian_metadata.py 生成的 CSV
+  metadata_csv: "./gaussian_metadata.csv"
+  # 若 CSV 的 path 列为相对路径，则与此基目录拼接；若 CSV 有 abs_path，则可留空
+  metadata_base_dir: "."
+  # 如果 CSV 里没有 split 列，则按下列参数自动划分
+  has_split: false
+  val_ratio: 0.05
+  # 归一化方式：standardize|minmax|none
+  normalize: "minmax"
+  # 可选：指向你保存的全局 min/max（gaussian_stats.pt）
+  stats_pt: "./gaussian_stats.pt"
+  # 序列对齐长度；null 表示按 batch 最大长度动态 padding
+  pad_to: null
+
+model:
+  d_model: 192           # ↓ 模型宽度，提升早期拟合速度
+  d_latent: 192
+  num_codebooks: 3       # ↓ 码本层数，先把难度降一档
+  codebook_size: 512     # ↓ 每层码字数，防止稀疏导致学习慢
+  recon_loss: "l1"       # L1 通常更稳，早期收敛更快
+  vq_beta: 0.1           # ↓ commitment，放松编码器
+  ema: true              # ↑ 开启EMA更新码本
+  ema_decay: 0.99
+  n_layers_enc: 2        # ↓ 深度
+  n_layers_dec: 2
+  dropout: 0.0           # 先关掉dropout
+
+train:
+  epochs: 50
+  batch_size: 64         # ↑ 能上就上，VQ受batch多样性影响大
+  num_workers: 4
+  cuda: true
+  grad_clip: 1.0
+  log_interval: 50
+  out_root: "./runs/rvq_from_metadata"
+
+optim:
+  lr: 3.0e-4             # 更常用的稳定值
+  betas: [0.9, 0.95]
+  weight_decay: 0.0
+  warmup_steps: 200      # ↓ 缩短热身

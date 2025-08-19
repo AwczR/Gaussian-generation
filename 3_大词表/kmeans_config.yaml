@@ -1,0 +1,15 @@
+seed: 0
+
+data:
+  metadata_csv: "./gaussian_metadata.csv"
+  metadata_base_dir: "."
+  has_split: false
+  val_ratio: 0.05
+  normalize: "minmax"         # standardize | minmax | none
+  stats_pt: "./gaussian_stats.pt"
+
+render:
+  H: 64
+  W: 64
+  alpha_val: 0.5
+  threshold: 0.0039215686     # 1/255

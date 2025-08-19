@@ -1,0 +1,35 @@
+# config.position_prediction.yaml
+
+# ========= 数据 & 渲染 =========
+metadata_csv: /openbayes/home/metadata.csv
+stats_path: /openbayes/home/gaussian_stats.pt
+image_size: 64
+max_gaussians: 250
+alpha_val: 0.5
+threshold: 0.0039
+
+# ========= 训练 =========
+batch_size: 64 # LSTM模型更轻量，可以尝试更大的batch size
+num_workers: 8
+epochs: 100
+device: cuda
+seed: 42
+
+# ========= 模型 (位置预测器配置) =========
+model:
+  model_dim: 256
+  n_layers: 2     # LSTM层数
+  dropout_p: 0.2
+
+# ========= 优化器 =========
+lr: 0.0005 # 可以用稍大的学习率
+weight_decay: 0.01
+
+# ========= 学习率调度 =========
+scheduler:
+  warmup_steps: 180 # 约10个epoch ((1170*0.9/64)*10)
+  total_steps: 1800 # 18 * 100 epochs
+
+# ========= 可视化 / 日志 =========
+viz_eval_every: 5
+viz_n: 4

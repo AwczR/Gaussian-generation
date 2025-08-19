@@ -1,0 +1,7 @@
+python run_codebook_lm_all_in_one.py \
+  --metadata_csv /openbayes/home/gaussian_metadata.csv \
+  --labels_npy   /openbayes/home/词表实验/kmeans_baseline/k512_labels.npy \
+  --centers_npy  /openbayes/home/词表实验/kmeans_baseline/k512_centers.npy \
+  --K 512 \
+  --work_dir ./work_k512 \
+  --run_all

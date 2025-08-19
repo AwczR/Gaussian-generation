@@ -1,0 +1,41 @@
+# config.e2e_render.yaml
+
+# ========= 数据 & 渲染 =========
+metadata_csv: /openbayes/home/metadata.csv
+stats_path: /openbayes/home/gaussian_stats.pt
+image_size: 64
+max_gaussians: 250
+alpha_val: 0.5
+threshold: 0.0039
+
+# ========= 训练 =========
+batch_size: 128 # 内存占用会变大，可能需要减小
+num_workers: 8
+epochs: 100
+device: cuda
+seed: 42
+
+# ========= 模型 (CNN预测器配置) =========
+model:
+  model_dim: 256
+  dropout_p: 0.2
+
+# ========= 优化器 =========
+lr: 0.0001 # 1e-4，从一个较小的值开始
+weight_decay: 0.01
+
+# ========= 学习率调度 =========
+scheduler:
+  warmup_steps: 360
+  total_steps: 3600
+  
+viz_eval_every: 1
+
+# config.e2e_render.yaml
+
+# ...
+
+# ========= 权重保存频率 =========
+save_ckpt_every: 1 # <-- 修改这个值
+
+# ...
